@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes α=1 and x=0 and imposes the strict threshold l>m−1/α.",
+      "clause": "universal-real-domain",
+      "conclusion": "Both bound comparisons hold for every admissible tuple of the four real variables.",
+      "definitions": "The four variables are the three Kilbas–Saigo parameters and the real argument size x.",
+      "dependencies": "The proposition uses the real-axis series, real order and two explicit Euler Gamma ratios.",
+      "hypotheses": "Each choice of the four variables is governed by the same five conditions before the conjunction.",
+      "nonvacuity": "The choice α=m=l=x=1 satisfies every hypothesis and permits a nonzero evaluation.",
+      "quantifiers": "The words “For every” bind the four variables jointly. Lean uses four universal real binders before the hypotheses.",
+      "scope_and_credit": "Lotfi Boudabsa and Thomas Simon state the full universal claim in Conjecture 4.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint α=1 and x=0 are included. The threshold for l excludes equality.",
+      "clause": "parameter-and-argument-range",
+      "conclusion": "Both inequalities bound the same real value at −x under those five hypotheses.",
+      "definitions": "The threshold m−1/α means m minus the reciprocal of α, and x is the negative of the evaluation argument.",
+      "dependencies": "The strict threshold makes 1+α(l−m)>0. It also implies positivity of the other Gamma arguments.",
+      "hypotheses": "The five antecedents are 0<α, α≤1, 0<m, m−1/α<l and 0≤x.",
+      "nonvacuity": "For any allowed α and m, setting l=m and x=1 satisfies the remaining two conditions.",
+      "quantifiers": "All four variables are universally bound before Lean applies the positivity and threshold conditions.",
+      "scope_and_credit": "These conditions come from Conjecture 4.5. Conjecture 3.7 treats the equality case for l.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the product is empty. At n=1 the single factor has k=0.",
+      "clause": "coefficient-and-gamma",
+      "conclusion": "The product supplies c_n, the coefficient of z to the n-th power in the defining series.",
+      "definitions": "Each factor is Euler Gamma at 1+α(km+l) divided by its value at 1+α(km+l+1). The index has shifted by one.",
+      "dependencies": "Finset.range supplies the finite natural indices and Real.Gamma supplies the real Euler Gamma values.",
+      "hypotheses": "The conjecture implies l>−1/α. The Gamma arguments in the coefficient are then positive for every k≥0.",
+      "nonvacuity": "For α=m=l=1 the coefficient c₁ is the well-defined positive ratio Γ(2)/Γ(3).",
+      "quantifiers": "For each natural n the finite product ranges from k=0 through n−1. The original product starts at one.",
+      "scope_and_credit": "Boudabsa and Simon recall the standard Kilbas–Saigo coefficient formula in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At z=0 the only nonzero term is the constant coefficient. All other real inputs also lie in the convergence domain.",
+      "clause": "series-and-real-axis",
+      "conclusion": "The restriction supplies E_{α,m,l}(−x), the middle term in the two comparisons.",
+      "definitions": "The terms are c_n z^n with real coefficients. Restriction to real arguments gives the same value as the real series.",
+      "dependencies": "The real infinite sum uses the original convergent series. The introduction states its convergence on the whole complex plane.",
+      "hypotheses": "The source range α,m>0 and l>−1/α follows from the stronger hypotheses of the conjecture.",
+      "nonvacuity": "The source entire series converges at −1 for each admissible triple, which is the input for x=1.",
+      "quantifiers": "The Lean sum ranges over all natural n and takes a real z. The paper defines the series on the complex plane.",
+      "scope_and_credit": "The defining series is in §1. Conjecture 4.5 in §4.1 uses only values on the nonpositive real axis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 the middle term and both rational expressions are one, giving equality in both comparisons.",
+      "clause": "constant-term",
+      "conclusion": "The constant coefficient one supplies the separately written leading term in the original series.",
+      "definitions": "At index zero, Finset.range is empty and its product equals the real unit one.",
+      "dependencies": "The finite product passes its empty-product convention to the zero-th term of the real sum.",
+      "hypotheses": "The empty product uses no additional parameter restrictions beyond those of the target.",
+      "nonvacuity": "Every admissible parameter triple allows x=0, so this endpoint is present throughout the range.",
+      "quantifiers": "The coefficient definition includes all natural indices and therefore includes index zero.",
+      "scope_and_credit": "The source writes the leading one separately from its positive-index sum. The frozen definition includes it at n=0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality becomes equality at x=0. At the excluded l threshold the numerator Gamma argument would be zero.",
+      "clause": "lower-bound",
+      "conclusion": "The first conjunct puts the reciprocal on the left of ≤ and the value at −x on its right.",
+      "definitions": "Its denominator is one plus x times Γ(1+α(l−m))/Γ(1+α(l−m+1)).",
+      "dependencies": "The displayed pair of Real.Gamma values determines the quotient, and the center uses the frozen real series.",
+      "hypotheses": "The strict threshold makes both Gamma arguments positive. Then x≥0 makes the denominator at least one.",
+      "nonvacuity": "The rational lower bound is positive for all admissible finite x, including positive x.",
+      "quantifiers": "The lower comparison holds universally for every real tuple satisfying the five hypotheses.",
+      "scope_and_credit": "The lower comparison is from Conjecture 4.5. Proposition 4.3 separately gives its matching leading asymptotic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison allows x=0, where equality holds, and retains α=1 within the specified range.",
+      "clause": "upper-bound",
+      "conclusion": "The second conjunct puts the value at −x on the left of ≤ and the upper reciprocal on its right.",
+      "definitions": "Its denominator is one plus x times Γ(1+αl)/Γ(1+α(1+l)).",
+      "dependencies": "The coefficient in the upper denominator is c₁, the frozen Gamma product with the single index k=0.",
+      "hypotheses": "From the strict threshold and m>0, l>−1/α. Both Gamma arguments are positive and the denominator is at least one.",
+      "nonvacuity": "Positive x makes the linear term in the reciprocal denominator positive and the upper bound strictly less than one.",
+      "quantifiers": "The upper comparison has the same four universal real binders as the lower comparison.",
+      "scope_and_credit": "Conjecture 4.5 states the upper comparison. Theorem 3.4 and Proposition 3.10 give the cited special cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cda9d48cb80b6166f768db6d2c3a238786a43d88cf2048ead2207e943cbad486",
+  "repository": "lean4human/L4H-20261209-192310-76D3-BoudabsaSimonKilbasSaigoHyperbolicBounds",
+  "reviewer_operation": "site-review-guToF84BdDq6TcHjgJmmG1Q1YyA0p8UzAc1XssAe9tI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for Conjecture 4.5 on p. 17 and its defining series on p. 1. They cover the four real binders, five antecedents, finite Gamma product, infinite series and its constant term, and both inclusive comparisons at −x. The separately posed Conjecture 3.7 uses equality at the threshold.",
+  "source_digest": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a",
+  "target_id": "proposition"
+}
