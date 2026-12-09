@@ -24,6 +24,30 @@
           "value": "这对界把两个已知情形推广到猜想的全部参数范围，为每个非正实自变量给出显式有理估计。下界的主导渐近项与命题 4.3 一致。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints α=1 and x=0 are included. Strict hypotheses exclude α=0 and l=m−1/α.",
+        "correspondence": {
+          "conclusion": "Both non-strict comparisons enclose E_{α,m,l}(−x) between the reciprocals in the original order.",
+          "correspondence": "The real binders, antecedents, coefficient product, infinite sum, and both Gamma quotients match the source.",
+          "definitions": "Lean reindexes the Gamma product from one to zero and includes the empty product. The sum gives the real-axis restriction of the source series.",
+          "hypotheses": "For every real α,m,l,x, assume 0<α≤1, m>0, l>m−1/α and x≥0. Lean states these as five antecedents.",
+          "reviewer": "site-review-guToF84BdDq6TcHjgJmmG1Q1YyA0p8UzAc1XssAe9tI",
+          "scope": "The target covers Conjecture 4.5 in full. The source explicitly treats l=m−1/α in its separate Conjecture 3.7.",
+          "source_statement": "Conjecture 4.5, arXiv:2012.05666v1, §4.1 p. 17, and the defining series in §1 p. 1."
+        },
+        "dependencies": "The target uses the entire defining series from §1, the Euler Gamma function on positive arguments, and the real order.",
+        "domains": "The four variables are real, the series and product use natural indices, and the function is evaluated at −x.",
+        "evidence": {
+          "audit_sha256": "4b421aa3de64580c633856a5eabaf3808e292e354c7d230775c7e983f17af830",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cda9d48cb80b6166f768db6d2c3a238786a43d88cf2048ead2207e943cbad486"
+        },
+        "nonvacuity": "For any allowed α and m, one can choose l=m and x=1. The Gamma arguments are positive and both reciprocals are defined.",
+        "preparer": "site-publication-ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
+        "reviewer": "site-review-guToF84BdDq6TcHjgJmmG1Q1YyA0p8UzAc1XssAe9tI",
+        "source_sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a",
+        "target_digest": "f4e5b240a531b53be82e13f81b8a0c82f277af60dc44f3bf010b4374ce3653a9"
+      },
       "source": {
         "authors": [
           "Lotfi Boudabsa",
@@ -35,7 +59,7 @@
         "revision": "ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
         "sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4e5b240a531b53be82e13f81b8a0c82f277af60dc44f3bf010b4374ce3653a9"
     }
   }
