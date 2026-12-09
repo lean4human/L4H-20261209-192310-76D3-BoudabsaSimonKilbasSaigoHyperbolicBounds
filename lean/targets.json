@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192310-76D3-BoudabsaSimonKilbasSaigoHyperbolicBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove the two inequalities for every choice of real parameters in the stated range.\n\n$$\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha(l-m))}{\\Gamma(1+\\alpha(l-m+1))}x}\n\\le E_{\\alpha,m,l}(-x)\n\\le\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha l)}{\\Gamma(1+\\alpha(1+l))}x}.\n$$",
+          "title": "Boudabsa–Simon conjecture on two-sided hyperbolic bounds for the Kilbas–Saigo function",
+          "value": "The bounds extend two known special cases to the full parameter range and give explicit rational estimates at every nonpositive real argument. The lower bound has the leading asymptotic in Proposition 4.3."
+        },
+        "zh": {
+          "statement": "证明对给定范围内的每组实参数，下列两条不等式同时成立。\n\n$$\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha(l-m))}{\\Gamma(1+\\alpha(l-m+1))}x}\n\\le E_{\\alpha,m,l}(-x)\n\\le\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha l)}{\\Gamma(1+\\alpha(1+l))}x}.\n$$",
+          "title": "Boudabsa–Simon 关于 Kilbas–Saigo 函数双侧双曲界的猜想",
+          "value": "这对界把两个已知情形推广到猜想的全部参数范围，为每个非正实自变量给出显式有理估计。下界的主导渐近项与命题 4.3 一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lotfi Boudabsa",
+          "Thomas Simon"
+        ],
+        "locator": "arXiv:2012.05666v1, §4.1, p. 17, Conjecture 4.5 (Conjecture 4 in the journal version).",
+        "path": "README.md",
+        "prior_credit": "Boudabsa and Simon posed Conjecture 4.5 for the full parameter range. The preceding paragraph credits their Theorem 3.4 and Proposition 3.10 with the cases l = m − 1 and m = 1, respectively. The cited TrureTuring declaration proves both bounds throughout the conjectured range.",
+        "revision": "ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
+        "sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a"
+      },
+      "state": "preparing",
+      "target_digest": "f4e5b240a531b53be82e13f81b8a0c82f277af60dc44f3bf010b4374ce3653a9"
+    }
+  }
 }
