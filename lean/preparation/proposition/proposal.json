@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove the two inequalities for every choice of real parameters in the stated range.",
+      "id": "universal-real-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha,m,l,x\\in\\mathbb{R}$ satisfy $0<\\alpha\\le 1$, $m>0$, $l>m-1/\\alpha$, and $x\\ge 0$.",
+      "id": "parameter-and-argument-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_n=\\prod_{k=0}^{n-1}\n\\frac{\\Gamma(1+\\alpha(km+l))}{\\Gamma(1+\\alpha(km+l+1))}.",
+      "id": "coefficient-and-gamma",
+      "lean_fragment": "  ∏ k ∈ Finset.range n,\n    Real.Gamma (1 + α * (k * m + l)) / Real.Gamma (1 + α * (k * m + l + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\alpha,m,l}(z)=\\sum_{n=0}^{\\infty}c_n z^n",
+      "id": "series-and-real-axis",
+      "lean_fragment": "noncomputable def BoudabsaSimon.kilbasSaigo (α m l z : ℝ) : ℝ :=\n  ∑' n : ℕ, BoudabsaSimon.ksCoeff α m l n * z ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the empty product gives $c_0=1$",
+      "id": "constant-term",
+      "lean_fragment": "∏ k ∈ Finset.range n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha(l-m))}{\\Gamma(1+\\alpha(l-m+1))}x}\n\\le E_{\\alpha,m,l}(-x)",
+      "id": "lower-bound",
+      "lean_fragment": "∀ α m l x : ℝ, 0 < α → α ≤ 1 → 0 < m → m - 1 / α < l → 0 ≤ x →\n    1 / (1 + Real.Gamma (1 + α * (l - m)) / Real.Gamma (1 + α * (l - m + 1)) * x) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\alpha,m,l}(-x)\n\\le\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha l)}{\\Gamma(1+\\alpha(1+l))}x}.",
+      "id": "upper-bound",
+      "lean_fragment": "BoudabsaSimon.kilbasSaigo α m l (-x) ∧\n    BoudabsaSimon.kilbasSaigo α m l (-x) ≤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both inequalities of Conjecture 4.5 with the original Gamma quotients and all parameter conditions.",
+      "credit": "Lotfi Boudabsa and Thomas Simon posed the full conjecture and proved the stated special cases. The archive separately credits the fixed TrureTuring proof.",
+      "motivation": "Proposition 4.3 determines the leading negative-axis asymptotic. The conjecture asks for explicit rational bounds over the whole nonpositive real half-line.",
+      "statement": "Prove the two inequalities for every choice of real parameters in the stated range.\n\n$$\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha(l-m))}{\\Gamma(1+\\alpha(l-m+1))}x}\n\\le E_{\\alpha,m,l}(-x)\n\\le\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha l)}{\\Gamma(1+\\alpha(1+l))}x}.\n$$",
+      "title": "Boudabsa–Simon conjecture on two-sided hyperbolic bounds for the Kilbas–Saigo function"
+    },
+    "zh": {
+      "contribution": "目标完整保留预印本猜想 4.5 的两条不等式、伽马比值和全部参数条件。",
+      "credit": "Lotfi Boudabsa 与 Thomas Simon 提出猜想 4.5，并在定理 3.4 和命题 3.10 证明所述特例。档案另将完整形式化解答归于固定 TrureTuring 声明。",
+      "motivation": "命题 4.3 给出负实轴上的主导渐近项。猜想询问整个非正实半轴上的显式有理下界和上界。",
+      "statement": "证明对给定范围内的每组实参数，下列两条不等式同时成立。\n\n$$\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha(l-m))}{\\Gamma(1+\\alpha(l-m+1))}x}\n\\le E_{\\alpha,m,l}(-x)\n\\le\n\\frac{1}{1+\\dfrac{\\Gamma(1+\\alpha l)}{\\Gamma(1+\\alpha(1+l))}x}.\n$$",
+      "title": "Boudabsa–Simon 关于 Kilbas–Saigo 函数双侧双曲界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192310-76D3-BoudabsaSimonKilbasSaigoHyperbolicBounds",
+  "review_scope": {
+    "boundary_cases": "The endpoints α=1 and x=0 are included. Strict hypotheses exclude α=0 and l=m−1/α.",
+    "correspondence": {
+      "conclusion": "Both non-strict comparisons enclose E_{α,m,l}(−x) between the reciprocals in the original order.",
+      "correspondence": "The real binders, antecedents, coefficient product, infinite sum, and both Gamma quotients match the source.",
+      "definitions": "Lean reindexes the Gamma product from one to zero and includes the empty product. The sum gives the real-axis restriction of the source series.",
+      "hypotheses": "For every real α,m,l,x, assume 0<α≤1, m>0, l>m−1/α and x≥0. Lean states these as five antecedents.",
+      "reviewer": "site-review-guToF84BdDq6TcHjgJmmG1Q1YyA0p8UzAc1XssAe9tI",
+      "scope": "The target covers Conjecture 4.5 in full. The source explicitly treats l=m−1/α in its separate Conjecture 3.7.",
+      "source_statement": "Conjecture 4.5, arXiv:2012.05666v1, §4.1 p. 17, and the defining series in §1 p. 1."
+    },
+    "dependencies": "The target uses the entire defining series from §1, the Euler Gamma function on positive arguments, and the real order.",
+    "domains": "The four variables are real, the series and product use natural indices, and the function is evaluated at −x.",
+    "nonvacuity": "For any allowed α and m, one can choose l=m and x=1. The Gamma arguments are positive and both reciprocals are defined.",
+    "preparer": "site-publication-ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
+    "reviewer": "site-review-guToF84BdDq6TcHjgJmmG1Q1YyA0p8UzAc1XssAe9tI",
+    "source_sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a",
+    "target_digest": "f4e5b240a531b53be82e13f81b8a0c82f277af60dc44f3bf010b4374ce3653a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lotfi Boudabsa",
+      "Thomas Simon"
+    ],
+    "locator": "arXiv:2012.05666v1, §4.1, p. 17, Conjecture 4.5 (Conjecture 4 in the journal version).",
+    "path": "README.md",
+    "prior_credit": "Boudabsa and Simon posed Conjecture 4.5 for the full parameter range. The preceding paragraph credits their Theorem 3.4 and Proposition 3.10 with the cases l = m − 1 and m = 1, respectively. The cited TrureTuring declaration proves both bounds throughout the conjectured range.",
+    "revision": "ca84b6cf2da9ebaaed93ec14075f4d979f80afa9",
+    "sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a"
+  },
+  "source_digest": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a",
+  "sources": {
+    "README.md": {
+      "sha256": "f73e08c3285608f000e42c2ddd5dbf8ef2fa6138243de1a8f0dffe3bbef4959a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\n/-- The coefficient of degree n in the Kilbas–Saigo series. -/\nnoncomputable def BoudabsaSimon.ksCoeff (α m l : ℝ) (n : ℕ) : ℝ :=\n  ∏ k ∈ Finset.range n,\n    Real.Gamma (1 + α * (k * m + l)) / Real.Gamma (1 + α * (k * m + l + 1))\n\n/-- The Kilbas–Saigo function on the real axis. -/\nnoncomputable def BoudabsaSimon.kilbasSaigo (α m l z : ℝ) : ℝ :=\n  ∑' n : ℕ, BoudabsaSimon.ksCoeff α m l n * z ^ n\n\n/-- Boudabsa–Simon, arXiv:2012.05666v1, Conjecture 4.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α m l x : ℝ, 0 < α → α ≤ 1 → 0 < m → m - 1 / α < l → 0 ≤ x →\n    1 / (1 + Real.Gamma (1 + α * (l - m)) / Real.Gamma (1 + α * (l - m + 1)) * x) ≤\n      BoudabsaSimon.kilbasSaigo α m l (-x) ∧\n    BoudabsaSimon.kilbasSaigo α m l (-x) ≤\n      1 / (1 + Real.Gamma (1 + α * l) / Real.Gamma (1 + α * (1 + l)) * x)\n",
+    "state": "preparing",
+    "target_digest": "f4e5b240a531b53be82e13f81b8a0c82f277af60dc44f3bf010b4374ce3653a9"
+  },
+  "target_id": "proposition"
+}
